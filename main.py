@@ -18,6 +18,8 @@ def check(line):
     assert 1 <= len(line) <= 200, len(line)
     assert "\n" not in line and "\r" not in line
     assert line.strip() == line and line
+    assert line.isascii() and line.endswith(".")
+    assert "http" not in line  # no links, as the brief asks
     line.encode("utf-8")
     return line
 
